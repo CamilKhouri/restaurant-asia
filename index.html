@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asia Rognonas | Restaurant Vietnamien &amp; Asiatique</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">&#9771;</span>
+                Asia
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#carte">La Carte</a></li>
+                <li><a href="#apropos">&Agrave; Propos</a></li>
+                <li><a href="#avis">Avis</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#reservation" class="nav-cta">R&eacute;server</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="accueil">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">RESTAURANT VIETNAMIEN &amp; ASIATIQUE</p>
+            <h1 class="hero-title">Asia</h1>
+            <div class="hero-divider">
+                <span>&#9771;</span>
+            </div>
+            <p class="hero-desc">Saveurs authentiques d'Asie au c&oelig;ur de Rognonas. Ph&ouml;, Bo bun, nems et sp&eacute;cialit&eacute;s vietnamiennes pr&eacute;par&eacute;es avec passion.</p>
+            <div class="hero-buttons">
+                <a href="#carte" class="btn btn-primary">D&Eacute;COUVRIR LA CARTE</a>
+                <a href="#reservation" class="btn btn-outline">R&Eacute;SERVER UNE TABLE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">&#127834;</div>
+                    <h3>Produits Frais</h3>
+                    <p>Ingr&eacute;dients s&eacute;lectionn&eacute;s chaque jour pour une fra&icirc;cheur garantie</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">&#127836;</div>
+                    <h3>Recettes Authentiques</h3>
+                    <p>Sp&eacute;cialit&eacute;s vietnamiennes, tha&iuml;landaises et chinoises traditionnelles</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">&#128230;</div>
+                    <h3>Sur Place &amp; &Agrave; Emporter</h3>
+                    <p>D&eacute;gustez sur place ou commandez &agrave; emporter</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu / Carte -->
+    <section class="menu-section" id="carte">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">NOTRE CARTE</p>
+                <h2 class="section-title">Les Saveurs d'Asie</h2>
+                <div class="section-divider"><span>&#9771;</span></div>
+            </div>
+
+            <div class="menu-tabs">
+                <button class="menu-tab active" data-category="entrees">Entr&eacute;es</button>
+                <button class="menu-tab" data-category="soupes">Soupes &amp; Ph&ouml;</button>
+                <button class="menu-tab" data-category="plats">Plats</button>
+                <button class="menu-tab" data-category="bobun">Bo Bun</button>
+                <button class="menu-tab" data-category="desserts">Desserts</button>
+                <button class="menu-tab" data-category="menus">Menus</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Entr&eacute;es -->
+                <div class="menu-item" data-category="entrees">
+                    <div class="menu-item-header">
+                        <h4>Nems au Poulet (4 pi&egrave;ces)</h4>
+                        <span class="menu-price">5,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Nems croustillants au poulet, accompagn&eacute;s de salade et sauce nuoc-m&acirc;m</p>
+                </div>
+                <div class="menu-item" data-category="entrees">
+                    <div class="menu-item-header">
+                        <h4>Nems au Porc (4 pi&egrave;ces)</h4>
+                        <span class="menu-price">5,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Nems traditionnels au porc, salade fraiche et sauce maison</p>
+                </div>
+                <div class="menu-item" data-category="entrees">
+                    <div class="menu-item-header">
+                        <h4>Nems aux Crevettes (4 pi&egrave;ces)</h4>
+                        <span class="menu-price">6,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Nems garnis de crevettes, herbes fra&icirc;ches et sauce piquante</p>
+                </div>
+                <div class="menu-item" data-category="entrees">
+                    <div class="menu-item-header">
+                        <h4>Raviolis Vapeur (6 pi&egrave;ces)</h4>
+                        <span class="menu-price">6,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Raviolis farcis au porc et crevettes, cuits &agrave; la vapeur</p>
+                </div>
+                <div class="menu-item" data-category="entrees">
+                    <div class="menu-item-header">
+                        <h4>Raviolis Grill&eacute;s (6 pi&egrave;ces)</h4>
+                        <span class="menu-price">7,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Raviolis poêl&eacute;s &agrave; la plancha, sauce soja et gingembre</p>
+                </div>
+                <div class="menu-item" data-category="entrees">
+                    <div class="menu-item-header">
+                        <h4>Rouleaux de Printemps (2 pi&egrave;ces)</h4>
+                        <span class="menu-price">5,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Crevettes, vermicelles, menthe, salade, sauce cacahu&egrave;te</p>
+                </div>
+                <div class="menu-item" data-category="entrees">
+                    <div class="menu-item-header">
+                        <h4>Cr&ecirc;pe Vietnamienne (B&aacute;nh X&egrave;o)</h4>
+                        <span class="menu-price">8,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Cr&ecirc;pe croustillante au curcuma, porc, crevettes, germes de soja</p>
+                </div>
+                <div class="menu-item" data-category="entrees">
+                    <div class="menu-item-header">
+                        <h4>Salade de Papaye Verte</h4>
+                        <span class="menu-price">7,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Papaye r&acirc;p&eacute;e, crevettes s&eacute;ch&eacute;es, cacahu&egrave;tes, citron vert</p>
+                </div>
+
+                <!-- Soupes & Ph&ouml; -->
+                <div class="menu-item" data-category="soupes">
+                    <div class="menu-item-header">
+                        <h4>Ph&ouml; B&ograve; (B&oelig;uf)</h4>
+                        <span class="menu-price">12,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Soupe de nouilles au b&oelig;uf, bouillon mijot&eacute; 12h, herbes fra&icirc;ches, germes de soja</p>
+                    <span class="menu-badge best">Incontournable</span>
+                </div>
+                <div class="menu-item" data-category="soupes">
+                    <div class="menu-item-header">
+                        <h4>Ph&ouml; G&agrave; (Poulet)</h4>
+                        <span class="menu-price">12,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Soupe de nouilles au poulet, bouillon parfum&eacute;, coriandre, oignon frit</p>
+                </div>
+                <div class="menu-item" data-category="soupes">
+                    <div class="menu-item-header">
+                        <h4>Soupe de Raviolis</h4>
+                        <span class="menu-price">11,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Bouillon clair, raviolis au porc, l&eacute;gumes, oignons verts</p>
+                </div>
+                <div class="menu-item" data-category="soupes">
+                    <div class="menu-item-header">
+                        <h4>Soupe Tom Yum aux Crevettes</h4>
+                        <span class="menu-price">13,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Soupe tha&iuml; aigre-piquante, crevettes, champignons, citronnelle</p>
+                </div>
+                <div class="menu-item" data-category="soupes">
+                    <div class="menu-item-header">
+                        <h4>Soupe Won Ton</h4>
+                        <span class="menu-price">10,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Bouillon parfum&eacute;, won ton au porc, l&eacute;gumes croquants</p>
+                </div>
+
+                <!-- Plats -->
+                <div class="menu-item" data-category="plats">
+                    <div class="menu-item-header">
+                        <h4>Porc au Caramel</h4>
+                        <span class="menu-price">13,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Porc miton&eacute; au caramel de coco, servi avec riz parfum&eacute;</p>
+                    <span class="menu-badge best">Best-seller</span>
+                </div>
+                <div class="menu-item" data-category="plats">
+                    <div class="menu-item-header">
+                        <h4>Poulet au Curry Jaune</h4>
+                        <span class="menu-price">13,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Poulet mijot&eacute; au curry, lait de coco, l&eacute;gumes, riz</p>
+                </div>
+                <div class="menu-item" data-category="plats">
+                    <div class="menu-item-header">
+                        <h4>Crevettes &agrave; l'Ail &amp; Gingembre</h4>
+                        <span class="menu-price">15,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Crevettes saut&eacute;es, ail, gingembre frais, l&eacute;gumes croquants, riz</p>
+                </div>
+                <div class="menu-item" data-category="plats">
+                    <div class="menu-item-header">
+                        <h4>Calamars Sauce Piquante</h4>
+                        <span class="menu-price">14,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Calamars croustillants, sauce piment&eacute;e maison, l&eacute;gumes saut&eacute;s</p>
+                </div>
+                <div class="menu-item" data-category="plats">
+                    <div class="menu-item-header">
+                        <h4>Canard Laqu&eacute;</h4>
+                        <span class="menu-price">16,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Canard r&ocirc;ti laqu&eacute; au miel, cr&ecirc;pes chinoises, crudités</p>
+                </div>
+                <div class="menu-item" data-category="plats">
+                    <div class="menu-item-header">
+                        <h4>B&oelig;uf Loc Lac</h4>
+                        <span class="menu-price">15,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Cubes de b&oelig;uf saut&eacute;s, sauce poivre Kampot, riz et salade</p>
+                </div>
+                <div class="menu-item" data-category="plats">
+                    <div class="menu-item-header">
+                        <h4>Riz Cantonais</h4>
+                        <span class="menu-price">11,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Riz saut&eacute; aux &oelig;ufs, crevettes, porc, petits pois, oignons</p>
+                </div>
+                <div class="menu-item" data-category="plats">
+                    <div class="menu-item-header">
+                        <h4>Nouilles Saut&eacute;es au B&oelig;uf</h4>
+                        <span class="menu-price">13,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Nouilles wok, b&oelig;uf marin&eacute;, l&eacute;gumes croquants, sauce soja</p>
+                </div>
+
+                <!-- Bo Bun -->
+                <div class="menu-item" data-category="bobun">
+                    <div class="menu-item-header">
+                        <h4>Bo Bun B&oelig;uf</h4>
+                        <span class="menu-price">13,00 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Vermicelles de riz, b&oelig;uf saut&eacute;, nems, salade, cacahu&egrave;tes, nuoc-m&acirc;m</p>
+                    <span class="menu-badge best">Incontournable</span>
+                </div>
+                <div class="menu-item" data-category="bobun">
+                    <div class="menu-item-header">
+                        <h4>Bo Bun Poulet</h4>
+                        <span class="menu-price">13,00 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Vermicelles de riz, poulet grill&eacute;, nems, crudités, menthe</p>
+                </div>
+                <div class="menu-item" data-category="bobun">
+                    <div class="menu-item-header">
+                        <h4>Bo Bun Crevettes</h4>
+                        <span class="menu-price">14,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Vermicelles de riz, crevettes saut&eacute;es, nems, herbes fra&icirc;ches</p>
+                </div>
+                <div class="menu-item" data-category="bobun">
+                    <div class="menu-item-header">
+                        <h4>Bo Bun V&eacute;g&eacute;tarien</h4>
+                        <span class="menu-price">12,00 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Vermicelles de riz, tofu grill&eacute;, l&eacute;gumes de saison, cacahu&egrave;tes</p>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-item" data-category="desserts">
+                    <div class="menu-item-header">
+                        <h4>Perles de Coco</h4>
+                        <span class="menu-price">5,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Perles de tapioca au lait de coco, servies ti&egrave;des</p>
+                </div>
+                <div class="menu-item" data-category="desserts">
+                    <div class="menu-item-header">
+                        <h4>Beignets de Banane</h4>
+                        <span class="menu-price">5,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Bananes enrob&eacute;es d'une p&acirc;te croustillante, glace vanille</p>
+                </div>
+                <div class="menu-item" data-category="desserts">
+                    <div class="menu-item-header">
+                        <h4>Nougat Chinois</h4>
+                        <span class="menu-price">4,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Nougat maison aux cacahu&egrave;tes et s&eacute;same</p>
+                </div>
+                <div class="menu-item" data-category="desserts">
+                    <div class="menu-item-header">
+                        <h4>Litchis au Sirop</h4>
+                        <span class="menu-price">4,50 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Litchis servis frais dans leur sirop l&eacute;ger</p>
+                </div>
+
+                <!-- Menus -->
+                <div class="menu-item menu-formula" data-category="menus">
+                    <div class="menu-item-header">
+                        <h4>Menu Midi</h4>
+                        <span class="menu-price">13,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Entr&eacute;e + Plat OU Plat + Dessert (du mardi au vendredi midi)</p>
+                    <span class="menu-badge">Midi uniquement</span>
+                </div>
+                <div class="menu-item menu-formula" data-category="menus">
+                    <div class="menu-item-header">
+                        <h4>Menu D&eacute;couverte</h4>
+                        <span class="menu-price">19,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Entr&eacute;e + Plat + Dessert au choix dans la carte</p>
+                </div>
+                <div class="menu-item menu-formula" data-category="menus">
+                    <div class="menu-item-header">
+                        <h4>Menu Prestige</h4>
+                        <span class="menu-price">27,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">2 Entr&eacute;es + Plat + Dessert + Boisson</p>
+                </div>
+                <div class="menu-item menu-formula" data-category="menus">
+                    <div class="menu-item-header">
+                        <h4>Assiette Enfant</h4>
+                        <span class="menu-price">8,90 &euro;</span>
+                    </div>
+                    <p class="menu-desc">Nems + Riz cantonais ou Poulet pané + Boisson + Glace (jusqu'&agrave; 12 ans)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- &Agrave; propos -->
+    <section class="about-section" id="apropos">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&h=800&fit=crop" alt="Cuisine asiatique" loading="lazy">
+                </div>
+                <div class="about-content">
+                    <p class="section-tag">NOTRE HISTOIRE</p>
+                    <h2 class="section-title" style="text-align:left;">Un Voyage au C&oelig;ur de l'Asie</h2>
+                    <p>Situ&eacute; au c&oelig;ur du village de Rognonas, sur la Place du March&eacute;, le restaurant Asia vous invite &agrave; un voyage gustatif &agrave; travers les saveurs du Vietnam, de la Tha&iuml;lande et de la Chine.</p>
+                    <p>Chaque plat est pr&eacute;par&eacute; avec des ingr&eacute;dients frais, s&eacute;lectionn&eacute;s avec soin, et cuisin&eacute; selon des recettes traditionnelles transmises de g&eacute;n&eacute;ration en g&eacute;n&eacute;ration.</p>
+                    <p>Que vous veniez pour un d&eacute;jeuner rapide ou un d&icirc;ner entre amis, notre &eacute;quipe vous accueille avec chaleur dans une ambiance authentique et conviviale.</p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <span class="stat-number">4.8</span>
+                            <span class="stat-label">Note Google</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="stat-number">229+</span>
+                            <span class="stat-label">Avis clients</span>
+                        </div>
+                        <div class="about-stat">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Fait maison</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avis -->
+    <section class="reviews-section" id="avis">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">T&Eacute;MOIGNAGES</p>
+                <h2 class="section-title">Ce Que Disent Nos Clients</h2>
+                <div class="section-divider"><span>&#9771;</span></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">&laquo; Une belle d&eacute;couverte dans ce petit village ! Accueil au top, plats parfaitement cuisin&eacute;s, excellent rapport qualit&eacute;/prix. Le bo bun est un r&eacute;gal. &raquo;</p>
+                    <div class="review-author">
+                        <span class="author-name">Marie L.</span>
+                        <span class="author-source">Google</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">&laquo; Les produits sont frais, les quantit&eacute;s g&eacute;n&eacute;reuses et les saveurs au rendez-vous. Le ph&ouml; est absolument d&eacute;licieux. On y retourne tr&egrave;s vite ! &raquo;</p>
+                    <div class="review-author">
+                        <span class="author-name">Thomas R.</span>
+                        <span class="author-source">Google</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">&laquo; 2 entr&eacute;es, 2 plats et caf&eacute; pour 33 euros. Les plats sont excellents et le service attentif. Une vraie p&eacute;pite &agrave; Rognonas ! &raquo;</p>
+                    <div class="review-author">
+                        <span class="author-name">Sophie &amp; Pierre</span>
+                        <span class="author-source">TripAdvisor</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- R&eacute;servation -->
+    <section class="reservation-section" id="reservation">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">R&Eacute;SERVATION</p>
+                <h2 class="section-title">R&eacute;servez Votre Table</h2>
+                <div class="section-divider"><span>&#9771;</span></div>
+            </div>
+            <div class="reservation-wrapper">
+                <div class="reservation-info">
+                    <h3>Informations Pratiques</h3>
+                    <div class="info-item">
+                        <span class="info-icon">&#128197;</span>
+                        <div>
+                            <strong>Horaires</strong>
+                            <p>Mar - Dim : 12h-14h &amp; 19h-21h30</p>
+                            <p>Ferm&eacute; le lundi</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">&#128205;</span>
+                        <div>
+                            <strong>Adresse</strong>
+                            <p>1 Place du March&eacute;</p>
+                            <p>13870 Rognonas</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">&#128222;</span>
+                        <div>
+                            <strong>T&eacute;l&eacute;phone</strong>
+                            <p>04 90 94 58 19</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">&#128179;</span>
+                        <div>
+                            <strong>Paiement</strong>
+                            <p>CB, Esp&egrave;ces, Titres-restaurant, Sans contact</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="reservation-form" id="reservationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resLastName">Nom *</label>
+                            <input type="text" id="resLastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resFirstName">Pr&eacute;nom *</label>
+                            <input type="text" id="resFirstName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resEmail">Email *</label>
+                            <input type="email" id="resEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resPhone">T&eacute;l&eacute;phone *</label>
+                            <input type="tel" id="resPhone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resDate">Date *</label>
+                            <input type="date" id="resDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="resTime">Heure *</label>
+                            <select id="resTime" required>
+                                <option value="">Choisir...</option>
+                                <optgroup label="Midi">
+                                    <option value="12:00">12:00</option>
+                                    <option value="12:15">12:15</option>
+                                    <option value="12:30">12:30</option>
+                                    <option value="12:45">12:45</option>
+                                    <option value="13:00">13:00</option>
+                                    <option value="13:15">13:15</option>
+                                    <option value="13:30">13:30</option>
+                                </optgroup>
+                                <optgroup label="Soir">
+                                    <option value="19:00">19:00</option>
+                                    <option value="19:15">19:15</option>
+                                    <option value="19:30">19:30</option>
+                                    <option value="19:45">19:45</option>
+                                    <option value="20:00">20:00</option>
+                                    <option value="20:15">20:15</option>
+                                    <option value="20:30">20:30</option>
+                                    <option value="20:45">20:45</option>
+                                    <option value="21:00">21:00</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="resGuests">Nombre de convives *</label>
+                            <select id="resGuests" required>
+                                <option value="">Choisir...</option>
+                                <option value="1">1 personne</option>
+                                <option value="2">2 personnes</option>
+                                <option value="3">3 personnes</option>
+                                <option value="4">4 personnes</option>
+                                <option value="5">5 personnes</option>
+                                <option value="6">6 personnes</option>
+                                <option value="7">7 personnes</option>
+                                <option value="8">8 personnes</option>
+                                <option value="9">9+ (nous contacter)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="resNotes">Remarques (allergies, occasion sp&eacute;ciale...)</label>
+                        <textarea id="resNotes" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">CONFIRMER LA R&Eacute;SERVATION</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Map -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2882.6!2d4.8066!3d43.8957!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b5f0a0a0a0a0a0%3A0x0!2s1+Place+du+March%C3%A9+13870+Rognonas!5e0!3m2!1sfr!2sfr!4v1" width="100%" height="100%" style="border:0;min-height:400px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="contact-info">
+                    <h3>Nous Trouver</h3>
+                    <div class="contact-detail">
+                        <h4>Adresse</h4>
+                        <p>1 Place du March&eacute;<br>13870 Rognonas</p>
+                    </div>
+                    <div class="contact-detail">
+                        <h4>T&eacute;l&eacute;phone</h4>
+                        <p><a href="tel:0490945819">04 90 94 58 19</a></p>
+                    </div>
+                    <div class="contact-detail">
+                        <h4>Horaires</h4>
+                        <table class="hours-table">
+                            <tr><td>Lundi</td><td class="closed">Ferm&eacute;</td></tr>
+                            <tr><td>Mardi</td><td>12h-14h / 19h-21h30</td></tr>
+                            <tr><td>Mercredi</td><td>12h-14h / 19h-21h30</td></tr>
+                            <tr><td>Jeudi</td><td>12h-14h / 19h-21h30</td></tr>
+                            <tr><td>Vendredi</td><td>12h-14h / 19h-21h30</td></tr>
+                            <tr><td>Samedi</td><td>12h-14h / 19h-21h30</td></tr>
+                            <tr><td>Dimanche</td><td>12h-14h / 19h-21h30</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="footer-logo"><span class="logo-icon">&#9771;</span> Asia</span>
+                    <p>Restaurant Vietnamien &amp; Asiatique &agrave; Rognonas</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#carte">La Carte</a>
+                    <a href="#reservation">R&eacute;server</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Asia Rognonas. Tous droits r&eacute;serv&eacute;s.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <div class="modal-icon">&#9989;</div>
+            <h3>R&eacute;servation Confirm&eacute;e !</h3>
+            <p id="successMessage">Votre table a &eacute;t&eacute; r&eacute;serv&eacute;e avec succ&egrave;s.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('successModal').classList.remove('active')">Fermer</button>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

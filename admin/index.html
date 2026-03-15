@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asia Rognonas | Dashboard R&eacute;servations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0b0b0b;
+            --dark: #141414;
+            --dark-card: #1a1a1a;
+            --gray-dark: #333;
+            --gray: #777;
+            --gray-light: #bbb;
+            --white: #f2f0eb;
+            --red: #c0392b;
+            --red-light: #e74c3c;
+            --gold: #d4a84b;
+            --green: #4caf50;
+            --blue: #5b9bd5;
+            --orange: #e89a3c;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--black);
+            color: var(--gray-light);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--dark);
+            border-bottom: 1px solid rgba(192,57,43,0.15);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-logo {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .header-logo .icon { color: var(--red); }
+
+        .header-badge {
+            background: rgba(192,57,43,0.1);
+            border: 1px solid rgba(192,57,43,0.3);
+            color: var(--red-light);
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .site-link {
+            color: var(--gray);
+            font-size: 0.8rem;
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .site-link:hover { color: var(--red); }
+
+        .refresh-btn {
+            background: none;
+            border: 1px solid var(--gray-dark);
+            color: var(--gray);
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .refresh-btn:hover { border-color: var(--red); color: var(--red); }
+        .refresh-btn.loading svg { animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--dark);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            transition: border-color 0.3s;
+        }
+        .stat-card:hover { border-color: rgba(192,57,43,0.2); }
+
+        .stat-card .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--red-light);
+            font-weight: 700;
+        }
+        .stat-card .value.green { color: var(--green); }
+        .stat-card .value.blue { color: var(--blue); }
+        .stat-card .value.orange { color: var(--orange); }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray);
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.5rem 0.8rem;
+            background: var(--dark);
+            border: 1px solid var(--gray-dark);
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+        }
+        .filter-group select:focus,
+        .filter-group input:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+
+        /* Table */
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .table-wrapper { overflow-x: auto; }
+
+        .res-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--dark);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .res-table th {
+            padding: 1rem;
+            text-align: left;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--gray);
+            border-bottom: 1px solid rgba(192,57,43,0.15);
+            background: rgba(192,57,43,0.03);
+        }
+
+        .res-table td {
+            padding: 1rem;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            vertical-align: top;
+        }
+        .res-table tr:hover td { background: rgba(192,57,43,0.02); }
+
+        .res-id {
+            font-family: var(--font-heading);
+            color: var(--red-light);
+            font-weight: 700;
+        }
+
+        .res-name { color: var(--white); font-weight: 600; }
+        .res-contact { font-size: 0.8rem; color: var(--gray); margin-top: 0.2rem; }
+
+        .res-date { color: var(--white); font-weight: 600; }
+        .res-time { color: var(--red-light); font-weight: 600; }
+
+        .res-guests {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--white);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .res-notes {
+            font-size: 0.8rem;
+            color: var(--gray);
+            font-style: italic;
+            max-width: 150px;
+        }
+
+        .created-at {
+            font-size: 0.75rem;
+            color: var(--gray-dark);
+            margin-top: 0.3rem;
+        }
+
+        /* Status badges */
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.7rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            border: 1px solid;
+        }
+
+        .status-confirmee { color: var(--green); border-color: var(--green); background: rgba(76,175,80,0.1); }
+        .status-arrivee { color: var(--blue); border-color: var(--blue); background: rgba(91,155,213,0.1); }
+        .status-terminee { color: var(--gray); border-color: var(--gray); background: rgba(136,136,136,0.1); }
+        .status-annulee { color: var(--red-light); border-color: var(--red-light); background: rgba(231,76,60,0.1); }
+        .status-no_show { color: var(--orange); border-color: var(--orange); background: rgba(232,154,60,0.1); }
+
+        /* Action buttons */
+        .actions { display: flex; flex-direction: column; gap: 0.3rem; }
+
+        .action-btn {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid;
+            background: transparent;
+            cursor: pointer;
+            font-family: var(--font-body);
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        .action-btn:hover { transform: translateY(-1px); }
+
+        .action-btn.arrive { color: var(--blue); border-color: var(--blue); }
+        .action-btn.arrive:hover { background: var(--blue); color: var(--black); }
+
+        .action-btn.done { color: var(--gray); border-color: var(--gray); }
+        .action-btn.done:hover { background: var(--gray); color: var(--black); }
+
+        .action-btn.noshow { color: var(--orange); border-color: var(--orange); }
+        .action-btn.noshow:hover { background: var(--orange); color: var(--black); }
+
+        .action-btn.cancel { color: var(--red-light); border-color: rgba(231,76,60,0.4); }
+        .action-btn.cancel:hover { background: var(--red-light); color: var(--white); }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--gray-dark);
+        }
+        .empty-state p { font-size: 1rem; }
+
+        /* Notification dot */
+        .notification-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            margin-left: 0.5rem;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        /* Sound toggle */
+        .sound-toggle {
+            background: none;
+            border: 1px solid var(--gray-dark);
+            color: var(--gray);
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        .sound-toggle:hover { border-color: var(--red); color: var(--red); }
+        .sound-toggle.active { border-color: var(--green); color: var(--green); }
+
+        @media (max-width: 1024px) {
+            .res-table { font-size: 0.85rem; }
+            .main { padding: 1rem; }
+        }
+
+        @media (max-width: 768px) {
+            .header { flex-direction: column; gap: 1rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .table-wrapper { overflow-x: auto; }
+            .res-table { min-width: 900px; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gray-dark); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <span class="header-logo"><span class="icon">&#9771;</span> Asia</span>
+            <span class="header-badge">R&eacute;servations</span>
+        </div>
+        <div class="header-right">
+            <a href="/" class="site-link">&larr; Voir le site</a>
+            <button class="sound-toggle" id="soundToggle" title="Notifications sonores">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+            </button>
+            <button class="refresh-btn" id="refreshBtn" onclick="loadData()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                </svg>
+                Actualiser
+            </button>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="label">R&eacute;servations aujourd'hui</div>
+                <div class="value" id="statToday">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Couverts aujourd'hui</div>
+                <div class="value orange" id="statGuests">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Confirm&eacute;es (&agrave; venir)</div>
+                <div class="value green" id="statConfirmed">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">En salle</div>
+                <div class="value blue" id="statArrived">-</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">&Agrave; venir (futurs)</div>
+                <div class="value" id="statUpcoming">-</div>
+            </div>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group">
+                <label>Statut</label>
+                <select id="filterStatus" onchange="loadReservations()">
+                    <option value="all">Tous</option>
+                    <option value="confirmee">Confirm&eacute;es</option>
+                    <option value="arrivee">En salle</option>
+                    <option value="terminee">Termin&eacute;es</option>
+                    <option value="annulee">Annul&eacute;es</option>
+                    <option value="no_show">No-show</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Date</label>
+                <input type="date" id="filterDate" onchange="loadReservations()">
+            </div>
+        </div>
+
+        <section>
+            <h2 class="section-title">R&eacute;servations <span class="notification-dot" id="notifDot" style="display:none;"></span></h2>
+            <div class="table-wrapper">
+                <table class="res-table">
+                    <thead>
+                        <tr>
+                            <th>N&deg;</th>
+                            <th>Client</th>
+                            <th>Date &amp; Heure</th>
+                            <th>Couverts</th>
+                            <th>Notes</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resBody"></tbody>
+                </table>
+            </div>
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <p>Aucune r&eacute;servation pour le moment</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API = '';
+        let soundEnabled = false;
+        let lastCount = 0;
+
+        async function loadData() {
+            const btn = document.getElementById('refreshBtn');
+            btn.classList.add('loading');
+            await Promise.all([loadStats(), loadReservations()]);
+            btn.classList.remove('loading');
+        }
+
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API}/api/stats`);
+                const s = await res.json();
+                document.getElementById('statToday').textContent = s.todayReservations;
+                document.getElementById('statGuests').textContent = s.todayGuests;
+                document.getElementById('statConfirmed').textContent = s.confirmed;
+                document.getElementById('statArrived').textContent = s.arrived;
+                document.getElementById('statUpcoming').textContent = s.upcoming;
+
+                const dot = document.getElementById('notifDot');
+                dot.style.display = s.confirmed > 0 ? 'inline-block' : 'none';
+
+                if (soundEnabled && s.confirmed > lastCount && lastCount > 0) playNotification();
+                lastCount = s.confirmed;
+            } catch (e) { console.error('Erreur stats:', e); }
+        }
+
+        async function loadReservations() {
+            try {
+                const status = document.getElementById('filterStatus').value;
+                const date = document.getElementById('filterDate').value;
+                let url = `${API}/api/reservations?`;
+                if (status !== 'all') url += `status=${status}&`;
+                if (date) url += `date=${date}&`;
+
+                const res = await fetch(url);
+                const reservations = await res.json();
+                const tbody = document.getElementById('resBody');
+                const empty = document.getElementById('emptyState');
+
+                if (reservations.length === 0) {
+                    tbody.innerHTML = '';
+                    empty.style.display = 'block';
+                    return;
+                }
+                empty.style.display = 'none';
+
+                tbody.innerHTML = reservations.map(r => {
+                    const d = new Date(r.date + 'T00:00:00');
+                    const formatted = d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
+                    const created = new Date(r.created_at);
+                    const createdStr = created.toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+
+                    return `
+                        <tr>
+                            <td>
+                                <span class="res-id">#${r.id}</span>
+                                <div class="created-at">${createdStr}</div>
+                            </td>
+                            <td>
+                                <div class="res-name">${esc(r.first_name)} ${esc(r.last_name)}</div>
+                                <div class="res-contact">${esc(r.phone)}</div>
+                                <div class="res-contact">${esc(r.email)}</div>
+                            </td>
+                            <td>
+                                <div class="res-date">${formatted}</div>
+                                <div class="res-time">${r.time}</div>
+                            </td>
+                            <td><span class="res-guests">${r.guests}</span></td>
+                            <td><div class="res-notes">${r.notes ? esc(r.notes) : '-'}</div></td>
+                            <td><span class="status-badge status-${r.status}">${statusLabel(r.status)}</span></td>
+                            <td><div class="actions">${actionBtns(r)}</div></td>
+                        </tr>`;
+                }).join('');
+            } catch (e) { console.error('Erreur réservations:', e); }
+        }
+
+        function statusLabel(s) {
+            return { confirmee: 'Confirmée', arrivee: 'En salle', terminee: 'Terminée', annulee: 'Annulée', no_show: 'No-show' }[s] || s;
+        }
+
+        function actionBtns(r) {
+            switch (r.status) {
+                case 'confirmee': return `
+                    <button class="action-btn arrive" onclick="updateStatus(${r.id},'arrivee')">Arrivé(e)</button>
+                    <button class="action-btn noshow" onclick="updateStatus(${r.id},'no_show')">No-show</button>
+                    <button class="action-btn cancel" onclick="updateStatus(${r.id},'annulee')">Annuler</button>`;
+                case 'arrivee': return `
+                    <button class="action-btn done" onclick="updateStatus(${r.id},'terminee')">Terminée</button>`;
+                default: return '<span style="color:var(--gray-dark);font-size:0.8rem;">-</span>';
+            }
+        }
+
+        async function updateStatus(id, status) {
+            try {
+                await fetch(`${API}/api/reservations/${id}/status`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                loadData();
+            } catch (e) { console.error('Erreur:', e); }
+        }
+
+        function esc(t) {
+            const d = document.createElement('div');
+            d.textContent = t;
+            return d.innerHTML;
+        }
+
+        function playNotification() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.frequency.value = 800; gain.gain.value = 0.3;
+                osc.start(); osc.stop(ctx.currentTime + 0.2);
+                setTimeout(() => {
+                    const o2 = ctx.createOscillator();
+                    const g2 = ctx.createGain();
+                    o2.connect(g2); g2.connect(ctx.destination);
+                    o2.frequency.value = 1000; g2.gain.value = 0.3;
+                    o2.start(); o2.stop(ctx.currentTime + 0.3);
+                }, 200);
+            } catch (e) {}
+        }
+
+        document.getElementById('soundToggle').addEventListener('click', function() {
+            soundEnabled = !soundEnabled;
+            this.classList.toggle('active', soundEnabled);
+            if (soundEnabled) playNotification();
+        });
+
+        // Set today's date as default filter
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('filterDate').value = today;
+
+        setInterval(loadData, 30000);
+        loadData();
+    </script>
+</body>
+</html>
